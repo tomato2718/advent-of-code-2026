@@ -1,0 +1,15 @@
+use advent_of_code_2026::day1;
+use std::fs::read_to_string;
+
+fn main() {
+    ([("day1", day1::run as fn(String))])
+        .into_iter()
+        .for_each(|(filename, runnable)| runnable(read_file(filename)));
+}
+
+fn read_file(name: &str) -> String {
+    match read_to_string(format!(".inputs/{}.txt", name)) {
+        Ok(s) => s,
+        _ => panic!("Failed to open file"),
+    }
+}
