@@ -1,3 +1,5 @@
+use std::io::ErrorKind::InvalidInput;
+
 pub struct Puzzle {}
 
 // roygbv
@@ -17,7 +19,29 @@ impl Puzzle {
     }
 
     pub fn solve_part2(input: &str) -> u32 {
-        todo!()
+        let mut counter = [1, 0, 0, 0, 0, 0];
+        input
+            .chars()
+            .for_each(|c| counter[Self::get_index(c) as usize] += 1);
+        let same = counter
+            .iter()
+            .map(|count| if *count > 0 { count - 1 } else { 0 })
+            .sum::<usize>()
+            * 6;
+        let move_ = {
+            let mut move_ = 0;
+            let mut zeroes = 0;
+            for i in counter.iter().skip(1).skip_while(|count| **count == 0) {
+                if *i == 0 {
+                    zeroes += 1;
+                } else {
+                    move_ += 5 - zeroes;
+                    zeroes = 0;
+                }
+            }
+            move_
+        };
+        (same + move_) as u32
     }
 
     fn get_index(color: char) -> u32 {
@@ -45,5 +69,9 @@ mod test {
     }
 
     #[test]
-    fn test_part2() {}
+    fn test_part2() {
+        assert_eq!(Puzzle::solve_part2("vrvbvg"), 33);
+        // assert_eq!(Puzzle::solve_part2("groovyyoyo"), 55);
+        assert_eq!(Puzzle::solve_part2("roygbvroygbvroygbv"), 103);
+    }
 }
