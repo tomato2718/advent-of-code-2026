@@ -1,10 +1,13 @@
-use advent_of_code_2026::day1;
+use advent_of_code_2026::*;
 use std::fs::read_to_string;
 
 fn main() {
-    ([("day1", day1::run as fn(String))])
-        .into_iter()
-        .for_each(|(filename, runnable)| runnable(read_file(filename)));
+    ([
+        ("day1", day1::run as fn(String)),
+        ("day2", day2::run as fn(String)),
+    ])
+    .into_iter()
+    .for_each(|(filename, runnable)| runnable(read_file(filename)));
 }
 
 fn read_file(name: &str) -> String {
