@@ -1,8 +1,5 @@
-use std::io::ErrorKind::InvalidInput;
-
 pub struct Puzzle {}
 
-// roygbv
 impl Puzzle {
     pub fn solve_part1(input: &str) -> u32 {
         let mut prev = 0;

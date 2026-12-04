@@ -25,7 +25,7 @@ impl Puzzle {
     fn create_counter(input: &[u32]) -> HashMap<u32, u16> {
         let mut seen = std::collections::HashMap::<u32, u16>::new();
         for i in input {
-            if let Some(counter) = seen.get_mut(&i) {
+            if let Some(counter) = seen.get_mut(i) {
                 *counter += 1;
             } else {
                 seen.insert(*i, 0);
@@ -36,7 +36,7 @@ impl Puzzle {
 
     fn create_sorted_counter(counter: HashMap<u32, u16>) -> Vec<(u32, u16)> {
         let mut sorted = counter.into_iter().collect::<Vec<(u32, u16)>>();
-        sorted.sort_unstable_by(|(_, count_left), (_, count_right)| count_left.cmp(count_right));
+        sorted.sort_unstable_by_key(|(_, count)| *count);
         sorted
     }
 }
