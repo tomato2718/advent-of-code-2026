@@ -4,7 +4,8 @@ use std::fs::read_to_string;
 fn main() {
     ([
         ("day1", day1::run as fn(String)),
-        ("day2", day2::run as fn(String)),
+        ("day2", day2::run),
+        ("day3", day3::run),
     ])
     .into_iter()
     .for_each(|(filename, runnable)| runnable(read_file(filename)));
