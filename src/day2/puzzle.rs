@@ -68,7 +68,7 @@ mod test {
     #[test]
     fn test_part2() {
         assert_eq!(Puzzle::solve_part2("vrvbvg"), 33);
-        // assert_eq!(Puzzle::solve_part2("groovyyoyo"), 55);
+        assert_eq!(Puzzle::solve_part2("groovyyoyo"), 55);
         assert_eq!(Puzzle::solve_part2("roygbvroygbvroygbv"), 103);
     }
 }
