@@ -21,7 +21,7 @@ impl Puzzle {
     }
 
     pub fn solve_part2(input: Vec<&str>) -> u32 {
-        todo!()
+        Self::solve_part1(vec![&input.concat()])
     }
 }
 
@@ -82,5 +82,17 @@ mod test {
     }
 
     #[test]
-    fn test_part2() {}
+    fn test_part2() {
+        assert_eq!(
+            Puzzle::solve_part1(vec![
+                "rgbrgbrgbr",
+                "?rv",
+                "o??v???y",
+                "??bg?v??",
+                "??b?????",
+                "???"
+            ]),
+            16
+        );
+    }
 }
