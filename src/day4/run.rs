@@ -11,7 +11,7 @@ pub fn run(raw: String) {
     );
     i = Instant::now();
     println!(
-        "day1.2: {}, Time spent: {}µs",
+        "day4.2: {}, Time spent: {}µs",
         Puzzle::solve_part2(input),
         i.elapsed().as_micros()
     )
