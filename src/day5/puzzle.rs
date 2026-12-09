@@ -9,12 +9,11 @@ impl Puzzle {
         let mut res: HashSet<u32> = HashSet::new();
         res.insert(0);
         for _ in 0..3 {
-            res.extend(res.clone().iter().flat_map(|&n| {
+            res.extend(res.clone().iter().flat_map(|n| {
                 instructions
                     .iter()
-                    .map(|i| i.operate(n))
+                    .map(|i| i.operate(*n))
                     .filter(|&res| res != 0)
-                    .collect::<Vec<u32>>()
             }));
         }
 
@@ -28,12 +27,11 @@ impl Puzzle {
         res.insert(0);
         let mut size = 1;
         loop {
-            res.extend(res.clone().iter().flat_map(|&n| {
+            res.extend(res.clone().iter().flat_map(|n| {
                 instructions
                     .iter()
-                    .map(|i| i.operate(n))
+                    .map(|i| i.operate(*n))
                     .filter(|&res| res > 0 && res < 10000)
-                    .collect::<Vec<u32>>()
             }));
             if res.len() == size {
                 break;
