@@ -9,23 +9,40 @@ impl Puzzle {
         let mut res: HashSet<u32> = HashSet::new();
         res.insert(0);
         for _ in 0..3 {
-            res = res
-                .into_iter()
-                .flat_map(|n| {
-                    instructions
-                        .iter()
-                        .map(|i| i.operate(n))
-                        .filter(|&res| res != 0)
-                        .collect::<Vec<u32>>()
-                })
-                .collect();
+            res.extend(res.clone().iter().flat_map(|&n| {
+                instructions
+                    .iter()
+                    .map(|i| i.operate(n))
+                    .filter(|&res| res != 0)
+                    .collect::<Vec<u32>>()
+            }));
         }
 
         res.into_iter().sum::<u32>()
     }
 
     pub fn solve_part2(input: Vec<&str>) -> u32 {
-        todo!()
+        let instructions: Vec<Instruction> =
+            input.iter().map(|s| Instruction::from_str(s)).collect();
+        let mut res: HashSet<u32> = HashSet::new();
+        res.insert(0);
+        let mut size = 1;
+        loop {
+            res.extend(res.clone().iter().flat_map(|&n| {
+                instructions
+                    .iter()
+                    .map(|i| i.operate(n))
+                    .filter(|&res| res > 0 && res < 10000)
+                    .collect::<Vec<u32>>()
+            }));
+            if res.len() == size {
+                break;
+            } else {
+                size = res.len()
+            }
+        }
+
+        res.into_iter().sum::<u32>()
     }
 }
 
@@ -87,7 +104,11 @@ mod test {
     }
 
     #[test]
-    fn test_part2() {}
+    fn test_part2() {
+        let input = vec!["[9]", "[*9]", "[/2]", "[1->9]", "[oct]", "[bksp]"];
+
+        assert_eq!(Puzzle::solve_part2(input), 35332647)
+    }
 
     #[test]
     fn test_instruction() {

@@ -9,10 +9,10 @@ pub fn run(raw: String) {
         Puzzle::solve_part1(input.clone()),
         i.elapsed().as_micros()
     );
-    // i = Instant::now();
-    // println!(
-    //     "day5.2: {}, Time spent: {}µs",
-    //     Puzzle::solve_part2(input),
-    //     i.elapsed().as_micros()
-    // )
+    i = Instant::now();
+    println!(
+        "day5.2: {}, Time spent: {}µs",
+        Puzzle::solve_part2(input),
+        i.elapsed().as_micros()
+    )
 }
