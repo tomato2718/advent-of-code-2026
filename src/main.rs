@@ -8,6 +8,7 @@ fn main() {
         ("day3", day3::run),
         ("day4", day4::run),
         ("day5", day5::run),
+        ("day6", day6::run),
     ])
     .into_iter()
     .for_each(|(filename, runnable)| runnable(read_file(filename)));
